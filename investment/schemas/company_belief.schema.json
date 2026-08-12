@@ -1,0 +1,174 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "cognievo/investment/schemas/company_belief.schema.json",
+  "title": "CompanyBelief",
+  "description": "A persistent belief about a specific company, representing the system's multi-dimensional understanding of a listed entity's investment merit. Draft — subject to change after Sprint 1 data exploration.",
+  "type": "object",
+  "properties": {
+    "company_id": {
+      "description": "Stock identifier (e.g., '000977.SZ')",
+      "type": "string"
+    },
+    "company_name": {
+      "description": "Full company name",
+      "type": "string"
+    },
+    "themes": {
+      "description": "Themes this company is mapped to, with relevance scores",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "theme_id": {
+            "type": "string",
+            "pattern": "^theme_[a-z0-9_]+$"
+          },
+          "relevance": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {"type": "string"}
+          }
+        },
+        "required": ["theme_id", "relevance"]
+      }
+    },
+    "beliefs": {
+      "description": "Multi-dimensional company beliefs",
+      "type": "object",
+      "properties": {
+        "growth_assessment": {
+          "description": "Belief about the company's growth trajectory",
+          "type": "object",
+          "properties": {
+            "text": {"type": "string"},
+            "confidence": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+            "evidence_ids": {
+              "type": "array",
+              "items": {"type": "string"}
+            }
+          },
+          "required": ["text", "confidence"]
+        },
+        "competitive_moat": {
+          "description": "Belief about competitive advantages",
+          "type": "object",
+          "properties": {
+            "text": {"type": "string"},
+            "confidence": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+            "evidence_ids": {
+              "type": "array",
+              "items": {"type": "string"}
+            }
+          },
+          "required": ["text", "confidence"]
+        },
+        "risk_assessment": {
+          "description": "Belief about key risks",
+          "type": "object",
+          "properties": {
+            "text": {"type": "string"},
+            "confidence": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+            "evidence_ids": {
+              "type": "array",
+              "items": {"type": "string"}
+            }
+          },
+          "required": ["text", "confidence"]
+        },
+        "valuation_sense": {
+          "description": "Belief about whether valuation is reasonable",
+          "type": "object",
+          "properties": {
+            "text": {"type": "string"},
+            "confidence": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+            "evidence_ids": {
+              "type": "array",
+              "items": {"type": "string"}
+            }
+          },
+          "required": ["text", "confidence"]
+        },
+        "momentum_signal": {
+          "description": "Belief about short-to-medium term momentum",
+          "type": "object",
+          "properties": {
+            "text": {"type": "string"},
+            "confidence": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+            "evidence_ids": {
+              "type": "array",
+              "items": {"type": "string"}
+            }
+          },
+          "required": ["text", "confidence"]
+        }
+      }
+    },
+    "overall_confidence": {
+      "description": "Aggregate confidence across all belief dimensions",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "evidence_ids": {
+      "description": "Top-level references to BeliefEvidence entries supporting this company belief (aggregated across all dimensions)",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^ev_[a-f0-9]{12}$"
+      }
+    },
+    "invalidation_conditions": {
+      "description": "Conditions under which company belief should be revised",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "condition_text": {"type": "string"},
+          "trigger_type": {
+            "type": "string",
+            "enum": ["price_breach", "fundamental_change", "theme_downgrade"]
+          },
+          "threshold": {"type": "number"},
+          "effect": {
+            "type": "string",
+            "enum": ["reduce_confidence", "flag_review", "abandon"]
+          }
+        },
+        "required": ["condition_text", "effect"]
+      }
+    },
+    "status": {
+      "description": "Current lifecycle status per ADR-007 Unified Belief Lifecycle",
+      "type": "string",
+      "enum": ["hypothesis", "validated_belief", "weakening", "invalidated", "archived"]
+    },
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "last_observation_refresh": {"type": "string", "format": "date-time"},
+    "belief_history": {
+      "description": "Snapshots of belief changes over time for traceability",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "snapshot_at": {"type": "string", "format": "date-time"},
+          "overall_confidence": {"type": "number"},
+          "trigger_event": {"type": "string"}
+        }
+      }
+    }
+  },
+  "required": [
+    "company_id",
+    "company_name",
+    "beliefs",
+    "overall_confidence",
+    "status",
+    "created_at",
+    "updated_at"
+  ]
+}

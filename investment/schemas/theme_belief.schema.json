@@ -1,0 +1,149 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "cognievo/investment/schemas/theme_belief.schema.json",
+  "title": "ThemeBelief",
+  "description": "A persistent belief about an investment theme, representing the system's understanding of a thematic investment narrative. Draft — subject to change after Sprint 1 data exploration.",
+  "type": "object",
+  "properties": {
+    "theme_id": {
+      "description": "Unique identifier for this theme",
+      "type": "string",
+      "pattern": "^theme_[a-z0-9_]+$"
+    },
+    "theme_name": {
+      "description": "Human-readable theme name",
+      "type": "string",
+      "examples": ["AI服务器增长", "半导体国产替代", "新能源出海"]
+    },
+    "parent_theme_id": {
+      "description": "Optional parent theme for hierarchy (e.g., 'AI服务器增长' parent = '人工智能')",
+      "type": "string",
+      "nullable": true
+    },
+    "belief_text": {
+      "description": "The belief statement itself — what the system believes about this theme",
+      "type": "string",
+      "examples": ["AI服务器需求将在未来2-3个季度持续增长，受益于全球算力基建投资"]
+    },
+    "confidence": {
+      "description": "Overall belief confidence, computed from evidence aggregation",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "evidence_ids": {
+      "description": "References to BeliefEvidence entries supporting this belief. Evidence is the single source of truth — every belief must have at least one.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^ev_[a-f0-9]{12}$"
+      }
+    },
+    "dimensions": {
+      "description": "Multi-dimensional belief assessment",
+      "type": "object",
+      "properties": {
+        "growth_driver": {
+          "description": "Confidence that growth drivers are present",
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "catalyst_visibility": {
+          "description": "Confidence that near-term catalysts exist",
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "capital_alignment": {
+          "description": "Confidence that capital flows align with the theme",
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "momentum": {
+          "description": "Confidence that the theme has positive momentum",
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "risk_exposure": {
+          "description": "Identified risks that could weaken the theme belief",
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        }
+      },
+      "required": ["growth_driver", "catalyst_visibility"]
+    },
+    "invalidation_conditions": {
+      "description": "Conditions under which this belief should be reduced or abandoned",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "condition_text": {
+            "description": "Human-readable condition",
+            "type": "string",
+            "examples": ["主要AI芯片厂商资本开支指引下调超过20%"]
+          },
+          "trigger_threshold": {
+            "description": "Confidence threshold for triggering invalidation",
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0
+          },
+          "effect": {
+            "description": "Effect on belief when condition triggers",
+            "type": "string",
+            "enum": ["reduce", "abandon", "review"]
+          }
+        },
+        "required": ["condition_text", "effect"]
+      }
+    },
+    "status": {
+      "description": "Current lifecycle status per ADR-007 Unified Belief Lifecycle",
+      "type": "string",
+      "enum": ["hypothesis", "validated_belief", "weakening", "invalidated", "archived"]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_observation_refresh": {
+      "description": "Last time the belief was refreshed with new observations",
+      "type": "string",
+      "format": "date-time"
+    },
+    "constituent_stocks": {
+      "description": "List of stocks associated with this theme (from Knowledge Graph or manual mapping)",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "stock_id": {"type": "string"},
+          "relevance_score": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0
+          }
+        },
+        "required": ["stock_id"]
+      }
+    }
+  },
+  "required": [
+    "theme_id",
+    "theme_name",
+    "belief_text",
+    "confidence",
+    "status",
+    "created_at",
+    "updated_at"
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "cognievo/investment/schemas/belief_evidence.schema.json",
+  "title": "BeliefEvidence",
+  "description": "A traceable evidence record supporting an investment belief. Evidence is the fundamental building block of the Investment Intelligence system — every belief must have at least one evidence entry. Evidence is schema-independent so it can be shared across CompanyBelief, ThemeBelief, and InvestmentThesis. Draft — subject to change after Sprint 1.",
+  "type": "object",
+  "properties": {
+    "evidence_id": {
+      "description": "Unique identifier for this evidence entry",
+      "type": "string",
+      "pattern": "^ev_[a-f0-9]{12}$"
+    },
+    "evidence_type": {
+      "description": "Category of evidence source",
+      "type": "string",
+      "enum": [
+        "capital_flow",
+        "price_action",
+        "volume_pattern",
+        "industry_data",
+        "macro_data",
+        "fundamental_data",
+        "event_news",
+        "technical_indicator",
+        "sentiment",
+        "cross_reference",
+        "knowledge_graph"
+      ]
+    },
+    "source": {
+      "description": "Specific origin of this evidence (e.g., 'lhb', 'northbound', 'sina_industry', 'gw_kline', 'news')",
+      "type": "string"
+    },
+    "observation_id": {
+      "description": "Link back to the original Kernel Observation that generated this evidence",
+      "type": "string",
+      "pattern": "^obs_[a-f0-9]{12}$"
+    },
+    "target_type": {
+      "description": "What kind of entity this evidence applies to",
+      "type": "string",
+      "enum": ["theme", "company", "thesis", "market"]
+    },
+    "target_id": {
+      "description": "The specific entity ID this evidence supports",
+      "type": "string"
+    },
+    "impact": {
+      "description": "Directional impact on the target belief",
+      "type": "string",
+      "enum": ["positive", "negative", "neutral"]
+    },
+    "weight": {
+      "description": "How much this evidence contributes to the belief (computed from source reliability + recency + specificity)",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "recency_factor": {
+      "description": "Decay factor based on age of evidence (1.0 = fresh, approaching 0 = stale)",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "summary": {
+      "description": "Human-readable summary of what this evidence says",
+      "type": "string",
+      "maxLength": 500
+    },
+    "payload": {
+      "description": "Raw evidence data from the observation, preserved for audit",
+      "type": "object"
+    },
+    "observed_at": {
+      "description": "When the evidence was observed (market time)",
+      "type": "string",
+      "format": "date-time"
+    },
+    "ingested_at": {
+      "description": "When the evidence was created in the system",
+      "type": "string",
+      "format": "date-time"
+    },
+    "valid_until": {
+      "description": "When this evidence is considered stale and should be re-evaluated",
+      "type": "string",
+      "format": "date-time",
+      "nullable": true
+    },
+    "tags": {
+      "description": "Categorization tags for search/filter",
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  },
+  "required": [
+    "evidence_id",
+    "evidence_type",
+    "source",
+    "target_type",
+    "target_id",
+    "impact",
+    "summary",
+    "observed_at",
+    "ingested_at"
+  ],
+  "examples": [
+    {
+      "evidence_id": "ev_d4e5f6a1b2c3",
+      "evidence_type": "capital_flow",
+      "source": "lhb",
+      "observation_id": "obs_a1b2c3d4e5f6",
+      "target_type": "theme",
+      "target_id": "theme_ai_server",
+      "impact": "positive",
+      "weight": 0.75,
+      "recency_factor": 1.0,
+      "summary": "龙虎榜显示AI服务器板块3个席位净买入1.56亿，买入比例68%",
+      "payload": {"direction": "inflow", "amount": 156000000, "buy_ratio": 0.68, "seat_count": 3},
+      "observed_at": "2026-07-22T14:30:00+08:00",
+      "ingested_at": "2026-07-22T14:30:05+08:00",
+      "valid_until": "2026-07-24T14:30:00+08:00",
+      "tags": ["capital_flow", "lhb", "ai_theme"]
+    }
+  ]
+}

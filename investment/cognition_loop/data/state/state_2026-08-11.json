@@ -1,0 +1,243 @@
+{
+  "date": "2026-08-11",
+  "day": 16,
+  "themes": {
+    "AI基础设施": {
+      "theme": "AI基础设施",
+      "observations": 9,
+      "evidence": [
+        {
+          "id": "ev_366725d0",
+          "type": "capital_flow",
+          "impact": "positive"
+        },
+        {
+          "id": "ev_736f4560",
+          "type": "capital_flow",
+          "impact": "positive"
+        },
+        {
+          "id": "ev_7d9d458b",
+          "type": "capital_flow",
+          "impact": "positive"
+        },
+        {
+          "id": "ev_a044e9e7",
+          "type": "capital_flow",
+          "impact": "positive"
+        },
+        {
+          "id": "ev_3c7815bc",
+          "type": "capital_flow",
+          "impact": "positive"
+        },
+        {
+          "id": "ev_da9713ee",
+          "type": "capital_flow",
+          "impact": "positive"
+        },
+        {
+          "id": "ev_00890f78",
+          "type": "company_event",
+          "impact": "positive"
+        },
+        {
+          "id": "ev_0c3f9ed9",
+          "type": "company_event",
+          "impact": "positive"
+        },
+        {
+          "id": "ev_f76de723",
+          "type": "company_event",
+          "impact": "positive"
+        }
+      ],
+      "truth": {
+        "id": "Taf068762",
+        "status": "established_truth",
+        "confidence": 0.8017,
+        "statement": "AI基础设施: 积极信号 — 63 条证据，2 个来源，覆盖 8 天",
+        "evidence_count": 63,
+        "source_diversity": 2,
+        "temporal_span": 0
+      },
+      "belief": {
+        "id": "",
+        "statement": "AI基础设施: 多源资金持续流入，可能进入新一轮产业周期",
+        "confidence": 0.8017,
+        "status": "hypothesis",
+        "origin_type": "truth_derived",
+        "source_truth_id": "Taf068762",
+        "invalidation_conditions": [
+          {
+            "condition_text": "AI基础设施核心指标出现持续性负面信号",
+            "effect": "abandon"
+          },
+          {
+            "condition_text": "可用证据来源大幅减少或全部失效",
+            "effect": "abandon"
+          },
+          {
+            "condition_text": "后续90天内未出现额外产业/盈利层面确认信号",
+            "effect": "abandon"
+          }
+        ],
+        "evidence_ids": [
+          "ev_01f22322",
+          "ev_2719afbc",
+          "ev_7b43224a",
+          "ev_788eab03",
+          "ev_598e28a4",
+          "ev_347c5738",
+          "ev_b3ba199a",
+          "ev_f21887c1",
+          "ev_46cea02d",
+          "ev_b3243693",
+          "ev_d4efcf24",
+          "ev_420e184b",
+          "ev_7ae31c41",
+          "ev_3a6649b8",
+          "ev_f9676887",
+          "ev_0e4b7800",
+          "ev_5b4eeacc",
+          "ev_766e9747",
+          "ev_62772033",
+          "ev_e786d159",
+          "ev_478875dc",
+          "ev_dfeb3fb0",
+          "ev_168da9ae",
+          "ev_69dc9c19",
+          "ev_29cf9054",
+          "ev_cb70e6ab",
+          "ev_4addbc47",
+          "ev_38108dc0",
+          "ev_03bd3046",
+          "ev_62ec86df",
+          "ev_1d2f37de",
+          "ev_73b9124e",
+          "ev_c62408f6",
+          "ev_1d91a1e3",
+          "ev_560ad008",
+          "ev_a433ae9c",
+          "ev_17e1fa01",
+          "ev_fcf17e23",
+          "ev_1cb64e45",
+          "ev_ee6ec251",
+          "ev_00a8fc45",
+          "ev_ec615c6e",
+          "ev_630aedbb",
+          "ev_f0967e40",
+          "ev_cf1b9b0b",
+          "ev_10251f6c",
+          "ev_ce352118",
+          "ev_d2811b44",
+          "ev_2bf687a6",
+          "ev_9c32f3b6",
+          "ev_8d972d6f",
+          "ev_a501a714",
+          "ev_68d253cb",
+          "ev_67b9c136",
+          "ev_366725d0",
+          "ev_736f4560",
+          "ev_7d9d458b",
+          "ev_a044e9e7",
+          "ev_3c7815bc",
+          "ev_da9713ee",
+          "ev_00890f78",
+          "ev_0c3f9ed9",
+          "ev_f76de723"
+        ]
+      },
+      "truth_status": "established_truth",
+      "cognitive_gap": {
+        "missing_evidence_types": [
+          "financial_result",
+          "industry_signal",
+          "market_structure",
+          "policy_change"
+        ],
+        "key_unknowns": [
+          "服务器订单持续性（financial_result缺失）",
+          "利润兑现速度（financial_result缺失）",
+          "海外AI需求（policy_change缺失）"
+        ],
+        "needed_to_upgrade": null,
+        "gap_reason": "Belief (0.80) < Truth (0.80) — gap penalty applied"
+      }
+    },
+    "机器人": {
+      "theme": "机器人",
+      "observations": 1,
+      "evidence": [
+        {
+          "id": "ev_2c86eff6",
+          "type": "capital_flow",
+          "impact": "positive"
+        }
+      ],
+      "truth": null,
+      "belief": null,
+      "truth_status": "insufficient_evidence",
+      "cognitive_note": "Filtered: 16 total, 7 recent, 1 source types",
+      "cognitive_gap": {
+        "missing_evidence_types": [],
+        "key_unknowns": [
+          "need more observations from diverse sources"
+        ],
+        "needed_to_upgrade": null,
+        "gap_reason": "insufficient data to form truth"
+      }
+    },
+    "高股息": {
+      "theme": "高股息",
+      "observations": 0,
+      "evidence": [],
+      "truth": null,
+      "belief": null,
+      "truth_status": "no_observations",
+      "cognitive_gap": {
+        "missing_evidence_types": [],
+        "key_unknowns": [
+          "need more observations from diverse sources"
+        ],
+        "needed_to_upgrade": null,
+        "gap_reason": "insufficient data to form truth"
+      }
+    }
+  },
+  "changes": {
+    "AI基础设施": {
+      "belief_change": {
+        "from": 0.8083,
+        "to": 0.8017,
+        "diff": -0.0066
+      },
+      "evidence_delta": 0,
+      "truth_status_change": null,
+      "direction": "weakening"
+    },
+    "机器人": {
+      "belief_change": null,
+      "evidence_delta": 0,
+      "truth_status_change": null,
+      "direction": "unchanged"
+    },
+    "高股息": {
+      "belief_change": null,
+      "evidence_delta": 0,
+      "truth_status_change": null,
+      "direction": "unchanged"
+    }
+  },
+  "observations_summary": {
+    "total": 17,
+    "classified": 10,
+    "by_theme": {
+      "AI基础设施": 9,
+      "机器人": 1,
+      "高股息": 0
+    },
+    "unclassified": 7
+  },
+  "generated_at": "2026-08-11"
+}

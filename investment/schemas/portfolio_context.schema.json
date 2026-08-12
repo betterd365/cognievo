@@ -1,0 +1,193 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "cognievo/investment/schemas/portfolio_context.schema.json",
+  "title": "PortfolioContext",
+  "description": "Meta-cognition layer that tracks current holdings, exposure, and risk constraints. Enables the system to filter and prioritize investment theses based on the investor's actual position. Draft — subject to change after Sprint 1 data exploration.",
+  "type": "object",
+  "properties": {
+    "snapshot_id": {
+      "description": "Unique identifier for this portfolio snapshot",
+      "type": "string",
+      "pattern": "^pf_[a-f0-9]{12}$"
+    },
+    "timestamp": {
+      "description": "When this snapshot was taken",
+      "type": "string",
+      "format": "date-time"
+    },
+    "cash_ratio": {
+      "description": "Current cash position as percentage of total portfolio",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "total_value": {
+      "description": "Estimated total portfolio value (in CNY)",
+      "type": "number",
+      "minimum": 0
+    },
+    "positions": {
+      "description": "Current holdings",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "stock_id": {"type": "string"},
+          "stock_name": {"type": "string"},
+          "shares": {"type": "number", "minimum": 0},
+          "avg_cost": {"type": "number", "minimum": 0},
+          "current_price": {"type": "number", "minimum": 0},
+          "market_value": {"type": "number", "minimum": 0},
+          "allocation_pct": {
+            "description": "Percentage of total portfolio allocated to this position",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "unrealized_pnl_pct": {
+            "description": "Unrealized gain/loss percentage",
+            "type": "number"
+          },
+          "entry_date": {"type": "string", "format": "date"},
+          "thesis_id": {
+            "description": "Link to the investment thesis that generated this position",
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "enum": ["holding", "adding", "reducing", "exiting"]
+          }
+        },
+        "required": ["stock_id", "shares", "market_value", "allocation_pct"]
+      }
+    },
+    "exposure": {
+      "description": "Aggregated exposure analysis across multiple axes",
+      "type": "object",
+      "properties": {
+        "by_theme": {
+          "description": "Exposure aggregations per theme",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "theme_id": {"type": "string"},
+              "exposure_pct": {"type": "number", "minimum": 0, "maximum": 100},
+              "positions_count": {"type": "integer", "minimum": 0}
+            }
+          }
+        },
+        "by_sector": {
+          "description": "Exposure aggregations per sector",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "sector": {"type": "string"},
+              "exposure_pct": {"type": "number", "minimum": 0, "maximum": 100}
+            }
+          }
+        },
+        "concentration_risk": {
+          "description": "Top holding concentration as percentage",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "top_positions": {
+          "description": "Top N positions by allocation (default: top 5)",
+          "type": "array",
+          "items": {"type": "string"},
+          "maxItems": 5
+        }
+      }
+    },
+    "risk_constraints": {
+      "description": "Risk limits and constraints for decision filtering",
+      "type": "object",
+      "properties": {
+        "max_single_position_pct": {
+          "description": "Maximum allowed allocation to any single stock",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "max_theme_concentration_pct": {
+          "description": "Maximum allowed allocation to any single theme",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "max_drawdown_pct": {
+          "description": "Maximum acceptable drawdown",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "min_cash_ratio": {
+          "description": "Minimum cash to maintain",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "custom_limits": {
+          "description": "Other custom risk limits",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {"type": "string"},
+              "limit": {"type": "number"},
+              "current": {"type": "number"},
+              "breached": {"type": "boolean"}
+            }
+          }
+        }
+      }
+    },
+    "active_theses": {
+      "description": "Currently active investment theses in the portfolio",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "thesis_id": {"type": "string"},
+          "confidence": {"type": "number"},
+          "position_value": {"type": "number"}
+        }
+      }
+    },
+    "pending_decisions": {
+      "description": "Decisions awaiting human input (e.g., 'consider adding to X', 'Y thesis invalidated')",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["enter", "exit", "add", "reduce", "review"]
+          },
+          "stock_id": {"type": "string"},
+          "thesis_id": {"type": "string", "nullable": true},
+          "priority": {
+            "type": "string",
+            "enum": ["high", "medium", "low"]
+          },
+          "rationale": {"type": "string"}
+        }
+      }
+    },
+    "summary": {
+      "description": "One-line summary for human consumption",
+      "type": "string",
+      "examples": ["仓位72%，现金28%。AI服务器主题占35%，集中度偏高。无待处理决策。"]
+    }
+  },
+  "required": [
+    "snapshot_id",
+    "timestamp",
+    "positions",
+    "exposure"
+  ]
+}

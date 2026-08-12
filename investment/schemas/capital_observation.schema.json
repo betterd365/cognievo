@@ -1,0 +1,101 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "cognievo/investment/schemas/capital_observation.schema.json",
+  "title": "CapitalObservation",
+  "description": "A structured observation from the Kernel Observation Layer, representing a market data point that may become evidence for investment beliefs. Draft — subject to change after Sprint 1 data exploration.",
+  "type": "object",
+  "properties": {
+    "observation_id": {
+      "description": "Unique identifier for this observation",
+      "type": "string",
+      "pattern": "^obs_[a-f0-9]{12}$"
+    },
+    "observation_type": {
+      "description": "Category of observation from Kernel Observation Layer",
+      "type": "string",
+      "enum": [
+        "capital_flow",
+        "price_anomaly",
+        "volume_anomaly",
+        "technical_signal",
+        "macro_signal",
+        "industry_trend",
+        "event_driven"
+      ]
+    },
+    "source": {
+      "description": "Origin of this observation (e.g., 'lhb', 'northbound', 'sina_industry', 'gateway_kline')",
+      "type": "string"
+    },
+    "entity_refs": {
+      "description": "References to related entities (stocks, themes, macro indicators)",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "entity_type": {
+            "type": "string",
+            "enum": ["stock", "theme", "industry", "macro"]
+          },
+          "entity_id": {
+            "type": "string"
+          },
+          "entity_label": {
+            "type": "string"
+          }
+        },
+        "required": ["entity_type", "entity_id"]
+      },
+      "minItems": 1
+    },
+    "payload": {
+      "description": "The observation data itself — structure depends on observation_type",
+      "type": "object"
+    },
+    "timestamp": {
+      "description": "When the observation occurred (market time)",
+      "type": "string",
+      "format": "date-time"
+    },
+    "ingested_at": {
+      "description": "When the observation was ingested by the system",
+      "type": "string",
+      "format": "date-time"
+    },
+    "confidence": {
+      "description": "Data quality confidence (from Kernel Observation Layer)",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    }
+  },
+  "required": [
+    "observation_id",
+    "observation_type",
+    "source",
+    "entity_refs",
+    "payload",
+    "timestamp",
+    "ingested_at"
+  ],
+  "examples": [
+    {
+      "observation_id": "obs_a1b2c3d4e5f6",
+      "observation_type": "capital_flow",
+      "source": "lhb",
+      "entity_refs": [
+        {"entity_type": "stock", "entity_id": "000977.SZ", "entity_label": "浪潮信息"},
+        {"entity_type": "theme", "entity_id": "theme_ai_server", "entity_label": "AI服务器"}
+      ],
+      "payload": {
+        "direction": "inflow",
+        "amount": 156000000,
+        "buy_ratio": 0.68,
+        "seat_count": 3
+      },
+      "timestamp": "2026-07-22T14:30:00+08:00",
+      "ingested_at": "2026-07-22T14:30:05+08:00",
+      "confidence": 0.95
+    }
+  ]
+}

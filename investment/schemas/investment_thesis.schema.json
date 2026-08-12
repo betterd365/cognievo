@@ -1,0 +1,220 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "cognievo/investment/schemas/investment_thesis.schema.json",
+  "title": "InvestmentThesis",
+  "description": "A structured investment judgment derived from a Theme Belief, mapped to one or more beneficiary companies with support degrees. A Thesis belongs to a Theme, not a Company — companies are beneficiaries with varying support degrees. Draft — subject to change after Sprint 1.",
+  "type": "object",
+  "properties": {
+    "thesis_id": {
+      "description": "Unique identifier",
+      "type": "string",
+      "pattern": "^ths_[a-f0-9]{12}$"
+    },
+    "thesis_type": {
+      "description": "Type of investment thesis",
+      "type": "string",
+      "enum": ["directional", "value", "event_driven", "theme_tracking", "pair_trade", "hedge"]
+    },
+    "theme_id": {
+      "description": "PRIMARY — the Theme this thesis belongs to. Thesis does NOT belong to a company; it belongs to a Theme.",
+      "type": "string",
+      "pattern": "^theme_[a-z0-9_]+$"
+    },
+    "theme_label": {
+      "description": "Human-readable theme name",
+      "type": "string",
+      "examples": ["AI服务器需求扩张"]
+    },
+    "thesis_statement": {
+      "description": "The core investment judgment — what opportunity exists in this theme",
+      "type": "string",
+      "maxLength": 2000,
+      "examples": ["AI服务器需求进入扩张周期，受益于全球算力基建投资加速，上游芯片、中游服务器、下游应用均有机会"]
+    },
+    "direction": {
+      "description": "Investment direction",
+      "type": "string",
+      "enum": ["long", "short", "neutral"]
+    },
+    "overall_confidence": {
+      "description": "Aggregate confidence based on supporting evidence and theme belief strength",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "supporting_beliefs": {
+      "description": "References to beliefs that support this thesis",
+      "type": "object",
+      "properties": {
+        "theme_belief_ids": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "company_belief_ids": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "constituent_companies": {
+      "description": "Beneficiary companies mapped to this Thesis with support degrees. This is the answer to 'which stocks benefit from this thesis, and by how much?'",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "company_id": {
+            "description": "Stock identifier",
+            "type": "string",
+            "examples": ["603019.SH", "000977.SZ"]
+          },
+          "company_name": {
+            "description": "Company name",
+            "type": "string"
+          },
+          "support_degree": {
+            "description": "How much this company benefits from the thesis (0.0 = no benefit, 1.0 = maximum benefit)",
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0
+          },
+          "thesis_relevance": {
+            "description": "Narrative of why this company benefits",
+            "type": "string",
+            "examples": ["核心AI服务器供应商，市占率前二，直接受益于AI基建投资"]
+          },
+          "company_specific_risks": {
+            "description": "Risks specific to this company (not the thesis)",
+            "type": "array",
+            "items": {"type": "string"}
+          }
+        },
+        "required": ["company_id", "company_name", "support_degree"]
+      }
+    },
+    "key_assumptions": {
+      "description": "Critical assumptions that must hold for the thesis to be valid",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "assumption_text": {"type": "string"},
+          "criticality": {
+            "type": "string",
+            "enum": ["critical", "important", "nice_to_have"]
+          },
+          "monitoring_signal": {
+            "description": "What to watch for to validate this assumption",
+            "type": "string"
+          }
+        },
+        "required": ["assumption_text", "criticality"]
+      },
+      "minItems": 1
+    },
+    "invalidation_conditions": {
+      "description": "MANDATORY — conditions under which this thesis is no longer valid",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "condition_text": {
+            "type": "string",
+            "examples": ["主题资本开支下降超过20%", "主要芯片厂商下修出货指引"]
+          },
+          "trigger_type": {
+            "type": "string",
+            "enum": ["price_level", "fundamental_change", "theme_collapse", "time_bound"]
+          },
+          "monitoring_source": {
+            "description": "Where to look to detect this condition",
+            "type": "string"
+          },
+          "action_on_trigger": {
+            "type": "string",
+            "enum": ["reduce_position", "exit", "review"]
+          }
+        },
+        "required": ["condition_text", "action_on_trigger"]
+      },
+      "minItems": 1
+    },
+    "risk_factors": {
+      "description": "Thesis-level risks (not company-specific — those go in constituent_companies)",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "risk_text": {"type": "string"},
+          "likelihood": {"type": "string", "enum": ["low", "medium", "high"]},
+          "impact": {"type": "string", "enum": ["low", "medium", "high"]}
+        }
+      }
+    },
+    "position_sizing_hint": {
+      "description": "Suggested aggregate position sizing across all beneficiary companies (not an execution instruction)",
+      "type": "object",
+      "properties": {
+        "max_theme_allocation_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "rationale": {"type": "string"}
+      }
+    },
+    "time_horizon": {
+      "description": "Expected time horizon for the thesis to play out",
+      "type": "object",
+      "properties": {
+        "min_days": {"type": "integer"},
+        "max_days": {"type": "integer"},
+        "description": {"type": "string"}
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "active", "monitoring", "invalidated", "expired", "archived"]
+    },
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "invalidated_at": {
+      "description": "When and why the thesis was invalidated",
+      "type": "object",
+      "properties": {
+        "timestamp": {"type": "string", "format": "date-time"},
+        "reason": {"type": "string"},
+        "triggering_observation_id": {"type": "string"}
+      }
+    },
+    "history": {
+      "description": "Confidence changes over time for traceability",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "at": {"type": "string", "format": "date-time"},
+          "confidence": {"type": "number"},
+          "reason": {"type": "string"}
+        }
+      }
+    }
+  },
+  "required": [
+    "thesis_id",
+    "thesis_type",
+    "theme_id",
+    "theme_label",
+    "thesis_statement",
+    "direction",
+    "overall_confidence",
+    "key_assumptions",
+    "invalidation_conditions",
+    "status",
+    "created_at",
+    "updated_at"
+  ]
+}
